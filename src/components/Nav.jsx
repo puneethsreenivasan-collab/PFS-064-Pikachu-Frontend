@@ -1,5 +1,6 @@
 import React from "react";
 import "../styles/components/nav.css";
+import { Link } from "react-router";
 const Nav = () => {
   return (
     <div>
@@ -10,27 +11,22 @@ const Nav = () => {
 
         <ul className="nav-links">
           <li>
-            <a href="#">MEN</a>
+            <Link to={"/Mens"}>MEN'S</Link>
           </li>
           <li>
-            <a href="#">WOMEN</a>
+            <Link to={"/Womens"}>WOMEN'S</Link>
           </li>
           <li>
-            <a href="#">KIDS</a>
+            <Link to={"/Kids"}>KID'S</Link>
           </li>
           <li>
-            <a href="#">HOME</a>
+            <Link to={"/"}>HOME</Link>
           </li>
           <li>
-            <a href="#">BEAUTY</a>
+            <Link to={"/Beauty"}>BEAUTY</Link>
           </li>
           <li>
-            <a href="#">GENZ</a>
-          </li>
-          <li>
-            <a href="#">
-              STUDIO <sup>NEW</sup>
-            </a>
+            <Link to={"/Genz"}>GENZ</Link>
           </li>
         </ul>
 
@@ -48,15 +44,15 @@ const Nav = () => {
             <p>Profile</p>
           </div>
 
-          <div className="nav-item">
+          <Link to="/login" className="nav-item">
             <span>🔑</span>
             <p>Login</p>
-          </div>
-          <div className="nav-item">
+          </Link>
+          <Link Link to="/reg" className="nav-item">
             <span>😊</span>
 
             <p>Reg</p>
-          </div>
+          </Link>
 
           <div className="nav-item">
             <span>♧</span>
