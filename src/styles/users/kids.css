@@ -1,0 +1,16 @@
+.kids-container{
+    min-height: 100vh;
+    height: auto;
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap:wrap ;padding: 50px 0;
+}
+.kids-card{
+    height: 330px;
+    width:280px;
+    background-color: #fff;
+}
