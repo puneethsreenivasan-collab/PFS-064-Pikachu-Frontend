@@ -20,6 +20,7 @@ const Womens = () => {
       .get(ProductCoverIMG_url)
       .then((res) => {
         console.log(res.data);
+        
         setProductCoverImg(res.data);
       })
       .catch((err) => {});

@@ -10,6 +10,7 @@ import Cart from "./pages/users/Cart";
 import Beauty from "./pages/users/Beauty";
 import Login from "./pages/Login";
 import Reg from "./pages/Reg";
+import MensPro from "./pages/products/MensPro";
 const AllRoutes = () => {
   return (
     <div>
@@ -27,6 +28,7 @@ const AllRoutes = () => {
         <Route path="/Beauty" element={<Beauty />} />
 
         {/* products */}
+        <Route path="/products/MensPro" element={<MensPro />} />
 
         {/* auth */}
         <Route path="/login" element={<Login />} />

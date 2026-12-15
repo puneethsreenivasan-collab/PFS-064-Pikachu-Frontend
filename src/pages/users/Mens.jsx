@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "../../styles/users/mens.css";
 import axios from "axios";
+import { Link } from "react-router";
 
 const Mens = () => {
   //1 store the address/url in the variable
@@ -10,7 +11,7 @@ const Mens = () => {
   // 5 handle the responce from then or try is try(await ,async)
   // 6 handle the error with catch block
   // 7 call the function with the help of useEffect where he as 2 things call back()=>{} function and dependency []
-  // 7 display the data using the map()
+  // 8 display the state data using the map()
 
   let ProductCoverIMG_url = "http://localhost:5000/productsCoverIMG";
 
@@ -34,7 +35,10 @@ const Mens = () => {
       {ProductCoverImg.filter((x)=>x.category === "mens").map((x) => {
         return (
           <article className="Mens-card" key={x.id}>
-            <img src={x.imgUrl} alt=""  height={"100%"} width={"100%"}/>
+            <Link to={"/products/MensPro"}>
+                        <img src={x.imgUrl} alt=""  height={"100%"} width={"100%"}/>
+
+            </Link>
           </article>
         );
       })}

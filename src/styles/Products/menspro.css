@@ -1,0 +1,28 @@
+.MensPro-container {
+  min-height: 100vh;
+  height: auto;
+  width: 100%;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 50px 0;
+}
+
+.MensPro-card {
+  height: 500px;
+  width: 300px;
+  background-color: gray;
+}
+
+.MensPro-card-body{
+    height: 40%;
+    background-color: #fff;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap:3px;
+}
