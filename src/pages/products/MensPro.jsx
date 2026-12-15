@@ -1,5 +1,5 @@
-import React, {useEffect, useState } from "react";
-import "../../styles/Products/menspro.css"
+import React, { useEffect, useState } from "react";
+import "../../styles/Products/menspro.css";
 import axios from "axios";
 const MensPro = () => {
   //1 store the address/url in the variable
@@ -25,46 +25,60 @@ const MensPro = () => {
         console.log(err);
       });
   };
-console.log(Products)
+  console.log(Products);
   useEffect(() => {
     mensProdata();
   }, []);
 
-  return <div className="MensPro-container">
- 
- {Products.map((x)=>{
-  return(
-  <article className="MensPro-card">
-  <img src={x.imgUrl} alt="" height={"60%"} width={"100%"} />
-  
-  <div className="MensPro-card-body">
+  return (
+    <div className="MensPro-container">
+      {Products.filter((x) => x.category === "mens").map((x) => {
+        return (
+          <article className="MensPro-card">
+            <img src={x.imgUrl} alt="" height={"60%"} width={"100%"} />
 
-    <p> <b>productName</b> <i>{x.productName}</i>  </p>
-    <p> <b>brand</b> <i></i> {x.brand} </p>
-    <p>  <b>Sizes:</b>
-  {x.sizes.map((y, index) => (
-    <span key={index}> {y} </span>
-  ))} </p>
-    <p> <b>rating</b> <i>{x.rating} </i>  </p>
-    <p> <b>price</b> <del>" {x.price} " </del>  <b> discount% </b> <i style={{
-      color:"red"
-    }}> {x.discount} </i>  <b>discountPrice</b> {x.discountPrice} </p>
+            <div className="MensPro-card-body">
+              <p>
+                {" "}
+                <b>productName</b> <i>{x.productName}</i>{" "}
+              </p>
+              <p>
+                {" "}
+                <b>brand</b> <i></i> {x.brand}{" "}
+              </p>
+              <p>
+                {" "}
+                <b>Sizes:</b>
+                {x.sizes.map((y, index) => (
+                  <span key={index}> {y} </span>
+                ))}{" "}
+              </p>
+              <p>
+                {" "}
+                <b>rating</b> <i>{x.rating} </i>{" "}
+              </p>
+              <p>
+                {" "}
+                <b>price</b> <del>" {x.price} " </del> <b> discount% </b>{" "}
+                <i
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {" "}
+                  {x.discount}{" "}
+                </i>{" "}
+                <b>discountPrice</b> {x.discountPrice}{" "}
+              </p>
 
-
-    <button>AddToCart </button>
-    <button>Buy Now </button>
-
-
-    
-
-
-  </div>
-
- </article>
-  )
- })}
-
-  </div>;
+              <button>AddToCart </button>
+              <button>Buy Now </button>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
 };
 
 export default MensPro;

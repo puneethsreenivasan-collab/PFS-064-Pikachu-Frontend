@@ -48,16 +48,16 @@ const Nav = () => {
             <span>🔑</span>
             <p>Login</p>
           </Link>
-          <Link Link to="/reg" className="nav-item">
+          <Link  to="/reg" className="nav-item">
             <span>😊</span>
 
             <p>Reg</p>
           </Link>
 
-          <div className="nav-item">
+          <Link to={"/cart"}  className="nav-item">
             <span>♧</span>
             <p>cart</p>
-          </div>
+          </Link>
         </div>
       </nav>
     </div>
