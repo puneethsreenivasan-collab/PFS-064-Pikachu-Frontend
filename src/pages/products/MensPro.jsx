@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import "../../styles/Products/menspro.css";
 import axios from "axios";
+import { addToCart } from "../../Redux/cartSlice";
+import { useDispatch  } from "react-redux";
 const MensPro = () => {
   //1 store the address/url in the variable
   //2 create a state to store the data make the state a []
@@ -14,6 +16,8 @@ const MensPro = () => {
   let Products_url = "http://localhost:5000/products";
 
   const [Products, setProducts] = useState([]);
+  
+  const Dispatch = useDispatch();
 
   const mensProdata = () => {
     axios
@@ -25,6 +29,12 @@ const MensPro = () => {
         console.log(err);
       });
   };
+
+const AddToCartItem =(Product)=>{
+  console.log("fun call" , Product)
+  Dispatch(addToCart(Product))
+}
+
   console.log(Products);
   useEffect(() => {
     mensProdata();
@@ -71,7 +81,7 @@ const MensPro = () => {
                 <b>discountPrice</b> {x.discountPrice}{" "}
               </p>
 
-              <button>AddToCart </button>
+              <button onClick={()=>{AddToCartItem(x)}}>AddToCart </button>
               <button>Buy Now </button>
             </div>
           </article>
