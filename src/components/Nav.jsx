@@ -1,12 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
 import "../styles/components/nav.css";
+
 import { Link } from "react-router";
+import { UserContext } from "../pages/UserContext";
 const Nav = () => {
+  const { username, logout } = useContext(UserContext);
+
+  console.log("user name ", username);
+
   return (
     <div>
       <nav className="navbar">
         <div className="nav-logo">
-          <h1>Logo</h1>
+          <h1>logo</h1>
         </div>
 
         <ul className="nav-links">
@@ -41,20 +47,30 @@ const Nav = () => {
         <div className="nav-icons">
           <div className="nav-item">
             <span>♙</span>
-            <p>Profile</p>
+            
+                      {username ? <p>{username}</p> : <p>Profile</p>}
+
           </div>
 
-          <Link to="/login" className="nav-item">
-            <span>🔑</span>
-            <p>Login</p>
-          </Link>
-          <Link  to="/reg" className="nav-item">
+          {username ? (
+            <Link to="/login" className="nav-item" onClick={()=>{logout()}}>
+              <span>🔑</span>
+              <p>logout</p>
+            </Link>
+          ) : (
+            <Link to="/login" className="nav-item">
+              <span>🔑</span>
+              <p>Login</p>
+            </Link>
+          )}
+
+          <Link to="/reg" className="nav-item">
             <span>😊</span>
 
             <p>Reg</p>
           </Link>
 
-          <Link to={"/cart"}  className="nav-item">
+          <Link to={"/cart"} className="nav-item">
             <span>♧</span>
             <p>cart</p>
           </Link>
