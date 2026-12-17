@@ -1,61 +1,82 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "../../styles/users/cart.css";
 import { useDispatch, useSelector } from "react-redux";
 import { removeFromCart } from "../../Redux/cartSlice";
-const Cart = () => {
-  let cartData = useSelector((state) => state.cart.cartItems);
+import axios from "axios";
 
-  console.log(cartData);
-  let dispatch = useDispatch();
+const Cart = () => {
+  const cartData = useSelector((state) => state.cart.cartItems);
+  const dispatch = useDispatch();
+  let Cart_url = "http://localhost:5000/cart";
+
+  const [Date, SetDate] = useState([]);
+
+  const getCartData = () => {
+    axios
+      .get(Cart_url)
+      .then((res) => {
+        SetDate(res.data);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   const removeCard = (id) => {
     dispatch(removeFromCart(id));
+    axios
+      .delete(`${Cart_url}/${id}`)
+      .then(() => {
+        alert("item removed ");
+        getCartData();
+      })
+      .catch(() => {
+        alert("try again ");
+      });
   };
 
-  return (
-    <div
-      style={{
-        height: "100vh",
-        width: "100%",
-        backgroundColor: "black",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        flexDirection: "column",
-        gap: "20px",
-      }}
-    >
-      {cartData ? (
-        cartData.map((x) => {
-          return (
-            <article
-              key={x.id}
-              style={{
-                height: "200px",
-                width: "60%",
-                backgroundColor: "gray",
-                display: "flex",
-                gap: "20px",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <img src={x.imgUrl} alt="" height={"150px"} width={"150px"} />
-              {x.productName}
+  useEffect(() => {
+    getCartData();
+  }, []);
 
-              <button
-                onClick={() => {
-                 removeCard(x.id) 
-                }}
-              >
-                Remove
-              </button>
-            </article>
-          );
-        })
-      ) : (
-        <h1>Loading...</h1>
-      )}
+  return (
+    <div className="cart-container">
+      <div className="cart-wrapper">
+        <h1 className="cart-heading">
+          My Shopping Cart
+          <span> ({cartData.length} Items)</span>
+        </h1>
+
+        {Date.length > 0 ? (
+          <div className="cart-list">
+            {Date.map((x) => (
+              <article className="cart-card" key={x.id}>
+                <div className="cart-product">
+                  <img
+                    src={x.imgUrl}
+                    alt={x.productName}
+                    className="cart-image"
+                  />
+
+                  <div className="cart-details">
+                    <h2>{x.productName}</h2>
+                    <p>Available for purchase</p>
+                  </div>
+                </div>
+
+                <button className="remove-btn" onClick={() => removeCard(x.id)}>
+                  Remove
+                </button>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-cart">
+            <h2>Your cart is empty!</h2>
+            <p>Looks like you haven't added anything yet.</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
