@@ -1,12 +1,21 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "../styles/components/nav.css";
 
 import { Link } from "react-router";
 import { UserContext } from "../pages/UserContext";
 const Nav = () => {
-  const { username, logout } = useContext(UserContext);
+  // const { username, logout } = useContext(UserContext);
 
-  console.log("user name ", username);
+  const [userName, setUserName] = useState("");
+  useEffect(() => {
+    let name = localStorage.getItem("userName");
+    setUserName(name);
+  }, []);
+
+  const logout = () => {
+    localStorage.removeItem("userName");
+  };
+  // console.log("user name ", username);
 
   return (
     <div>
@@ -47,15 +56,20 @@ const Nav = () => {
         <div className="nav-icons">
           <div className="nav-item">
             <span>♙</span>
-            
-                      {username ? <p>{username}</p> : <p>Profile</p>}
 
+            {userName ? <p>{userName}</p> : <p>Profile</p>}
           </div>
 
-          {username ? (
-            <Link to="/login" className="nav-item" onClick={()=>{logout()}}>
+          {userName ? (
+            <Link
+              to="/login"
+              className="nav-item"
+              onClick={() => {
+                logout();
+              }}
+            >
               <span>🔑</span>
-              <p>logout</p>
+              <p> logout</p>
             </Link>
           ) : (
             <Link to="/login" className="nav-item">

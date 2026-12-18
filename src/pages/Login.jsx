@@ -5,35 +5,31 @@ import { UserContext } from "./UserContext";
 const Login = () => {
   let User_url = "http://localhost:5000/Users";
 
-
-  const {login } = useContext(UserContext)
+  const { login } = useContext(UserContext);
 
   const [userName, setUserName] = useState("");
   const [Password, setPassword] = useState("");
 
   const userLogin = (e) => {
-    e.preventDefault()
+    e.preventDefault();
     // validate
 
     // axios.get
 
     axios.get(User_url).then((res) => {
-
       // console.log(res.data)
-let data = res.data ;
-let user = data.find((x)=>x.Email === userName && x.Password === Password )
-console.log(user)
-if(!user){
-  alert("invalid userName and padword")
-}
-else{
-
-  alert("login ")
-        login(user.FullName)
-
-}
-
-
+      let data = res.data;
+      let user = data.find(
+        (x) => x.Email === userName && x.Password === Password,
+      );
+      console.log("ny user",user);
+      if (!user) {
+        alert("invalid userName and padword");
+      } else {
+        alert("login ");
+        localStorage.setItem("userName" ,user.FullName )
+        // login(user.FullName);
+      }
     });
     // compare if user is login then block
   };
@@ -60,8 +56,11 @@ else{
         {/* Password */}
         <div className="login-group">
           <label>Password</label>
-          <input type="password" placeholder="Enter your password" required 
-           onChange={(x) => {
+          <input
+            type="password"
+            placeholder="Enter your password"
+            required
+            onChange={(x) => {
               setPassword(x.target.value);
             }}
           />
