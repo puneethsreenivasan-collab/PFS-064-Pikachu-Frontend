@@ -13,10 +13,9 @@ const MensPro = () => {
   // 7 call the function with the help of useEffect where he as 2 things call back()=>{} function and dependency []
   // 8 display the state data using the map()
 
-  let Products_url = "http://localhost:5000/products";
+  let Products_url = "  https://pfs-064-pikachu-backend.onrender.com/products";
 
-  let Cart_url = "http://localhost:5000/cart";
-
+  let Cart_url = "https://pfs-064-pikachu-backend.onrender.com/cart"
   const [Products, setProducts] = useState([]);
 
   const Dispatch = useDispatch();

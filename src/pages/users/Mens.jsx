@@ -13,7 +13,7 @@ const Mens = () => {
   // 7 call the function with the help of useEffect where he as 2 things call back()=>{} function and dependency []
   // 8 display the state data using the map()
 
-  let ProductCoverIMG_url = "http://localhost:5000/productsCoverIMG";
+  let ProductCoverIMG_url = "https://pfs-064-pikachu-backend.onrender.com/productsCoverIMG";
 
   const [ProductCoverImg, setProductCoverImg] = useState([]);
 

@@ -7,7 +7,7 @@ import axios from "axios";
 const Cart = () => {
   const cartData = useSelector((state) => state.cart.cartItems);
   const dispatch = useDispatch();
-  let Cart_url = "http://localhost:5000/cart";
+  let Cart_url = "  https://pfs-064-pikachu-backend.onrender.com/cart";
 
   const [Date, SetDate] = useState([]);
 

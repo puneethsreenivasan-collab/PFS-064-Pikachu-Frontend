@@ -11,7 +11,9 @@ const Reg = () => {
   // 6 using axios or fetch  we use post method to sent the data to the server
   // 7 and using then and catch or try and catch handle the error and the responce
 
-  let User_url = "http://localhost:5000/Users";
+  // let User_url = "http://localhost:5000/Users";
+  let User_url = "https://pfs-064-pikachu-backend.onrender.com/Users";
+
 
   const [FullName, setFullName] = useState("");
   const [UserName, setUserName] = useState("");
